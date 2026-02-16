@@ -1,0 +1,31 @@
+[Binding]
+public class LoginSteps
+{
+    private IWebDriver driver;
+    private LoginPage loginPage;
+
+    public LoginSteps()
+    {
+        driver = WebDriverFactory.CreateDriver("chrome");
+        loginPage = new LoginPage(driver);
+    }
+
+    [Given(@"I navigate to login page")]
+    public void GivenINavigateToLoginPage()
+    {
+        driver.Navigate().GoToUrl("https://example.com");
+    }
+
+    [When(@"I login with valid credentials")]
+    public void WhenILogin()
+    {
+        loginPage.Login("admin", "password");
+    }
+
+    [Then(@"I should see dashboard")]
+    public void ThenIShouldSeeDashboard()
+    {
+        driver.Title.Should().Contain("Dashboard");
+        driver.Quit();
+    }
+}
